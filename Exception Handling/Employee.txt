@@ -1,0 +1,4 @@
+empid,empname,basic
+101,Saad,50000
+102,saad,250000.0
+1250,Ail ,3564100.0

@@ -1,0 +1,6 @@
+empid,empname,basic,gender,city,role,basic_pay
+1,Ali,Male,support,Frontend Developer,22,35000
+2,Sara,Female,support,Backtend Developer,24,45000
+3,Ahmed,Male,Sales,Sales manager,30,50000
+4,Zara,Male,It,Marketing,24,40000
+
