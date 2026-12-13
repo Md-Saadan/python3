@@ -1,5 +1,14 @@
 from tkinter import *
 from tkinter import ttk
+import csv
+
+def Show_Data():
+    with open("Student_Data.CSV","r") as f1:
+        csvReader=csv.reader(f1)
+        next(csvReader)
+        for lines in csvReader:
+            # print(lines)
+            tree1.insert("",END,values=(lines[0],lines[1],lines[2],lines[3])) 
 
 root=Tk()
 root.title("Student Data")
@@ -28,8 +37,10 @@ Name=["Ali","Sara","Zubiya","Zeba","Armash"]
 Gender=["Male","Female","Female","Female","Male"]
 Age=[18,19,20,21,22]
 
-for i in range (len(Sr)):
-    tree1.insert("",END,values=(Sr[i],Name[i],Gender[i],Age[i]))
-
+# for i in range (len(Sr)):
+#     tree1.insert("",END,values=(Sr[i],Name[i],Gender[i],Age[i]))
 tree1.grid(row=1,column=0,padx=10,pady=10)
+
+b1=Button(root,text="Populate Data",font=("Arial",16,"bold"),command=Show_Data)
+b1.grid(row=2,column=0)
 root.mainloop()

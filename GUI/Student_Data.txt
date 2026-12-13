@@ -1,3 +1,4 @@
+Name    gmail       Number      Gender  Course  Skills  Password    Verified Pass
 Ali	Ali@gmail.com	8753473686	Male	HSC	18	['html', 'Javascript']	123	123
 Sara	sara@gmail.com	3480965767	Female	Diploma	18	['Python', 'html']	1234	1234
 Zubiya 	zubiya07@gmail.com	0989467653	Female	BCS	20	['sql', 'Javascript']	12345	12345

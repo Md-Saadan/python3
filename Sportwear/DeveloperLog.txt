@@ -1,0 +1,12 @@
+09 December
+Supplier entry interface created
+Supplier record interface created
+
+10 December
+Customer entry interface created
+Customer records interface created
+Order entry or records interface created
+
+12 December
+Stock entry and records created 
+Over All Tree View created
