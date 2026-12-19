@@ -1,7 +1,38 @@
 # Create  Window For Supplier Information 
 from tkinter import *
+from db_script import conn
+from tkinter import messagebox
 
 def open_Supplier_info():
+
+    def Submit():
+        sid=Supplier_id.get().strip()
+        sname=Supplier_name.get().strip()
+        ph=Phone_no.get().strip()
+        p_name=Product_name.get().strip()
+
+        if not sid or not p_name or not ph or not sname:
+            messagebox.showwarring("Missing Info","Please Fill all fields")
+
+        else:
+            cursor=conn.cursor()
+           # Supplier Insert 
+            Supp_insert='''
+            INSERT INTO Supplier(Supp_id,Supp_name,ph_no,Product)
+            VALUES(%s,%s,%s,%s)
+            '''
+            S1=(sid,sname,ph,p_name)
+            cursor.execute(Supp_insert,S1)
+            conn.commit()
+
+            cursor.execute("SELECT * FROM Supplier ")
+            for x in cursor.fetchall():
+                print(x)
+
+            Supplier_id.delete(0,END)
+            Supplier_name.delete(0,END)
+            Phone_no.delete(0,END)
+            Product_name.delete(0,END)
 
     Supplier_info=Tk()
     #Title 

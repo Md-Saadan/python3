@@ -1,7 +1,40 @@
 # Create  Window For Customer Information 
 from tkinter import *
+from db_script import conn
+from tkinter import messagebox
 
 def open_cust_info():
+
+    def Submit():
+        cid=Cust_id.get().strip()
+        cname=Cust_name.get().strip()
+        ph=Phone_no.get().strip()
+        city=Enter_City.get().strip()
+        # ad=Enter_Adress.get().strip()
+
+        if not cid or not cname or not ph or not city:
+            messagebox.showwarring("Missing Info","Please Fill all fields")
+
+        else:
+            cursor=conn.cursor()
+            Cust_insert='''
+            INSERT INTO Customer(cust_id,cust_name,ph_no,city)
+            VALUES(%s,%s,%s,%s)
+            '''
+
+            C1=(cid,cname,ph,city)
+            cursor.execute(Cust_insert,C1)
+            conn.commit()
+
+            cursor.execute("SELECT * FROM Customer ")
+            for x in cursor.fetchall():
+                print(x)
+
+            Cust_id.delete(0,END)
+            Cust_name.delete(0,END)
+            Phone_no.delete(0,END)
+            Enter_City.delete(0,END)
+            # Enter_Adress.delete(0,END)
 
     Cust_info=Tk()
     #Title 
